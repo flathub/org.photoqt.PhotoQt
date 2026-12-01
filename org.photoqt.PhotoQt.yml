@@ -40,8 +40,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/Exiv2/exiv2
-          commit: 2cd987a731236037b6b78cbff897d08685a8ef49
-          tag: v0.28.8
+          commit: b0859fc61fea5dedfc898aece6b15893ddf4314e
+          tag: v0.28.9
 
     ########################
     # RAW SUPPORT
@@ -53,8 +53,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/LibRaw/LibRaw
-          commit: b93f6e45c194f5df9b02a43b1af9a54b4f41f33f
-          tag: 0.22.2
+          commit: cf02d66eb5c19d4e46df7aee0582e47a4918509a
+          tag: 0.22.3
         - type: shell
           commands:
             - "autoreconf -vfi"
@@ -69,8 +69,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/ebiggers/libdeflate
-          commit: c8c56a20f8f621e6a966b716b31f1dedab6a41e3
-          tag: v1.25
+          commit: 92e6a0db9fa848d742f9eb286c92afc60f2c3dda
+          tag: v1.26
     ########################
     - name: imath
       buildsystem: cmake-ninja
@@ -79,8 +79,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/AcademySoftwareFoundation/Imath
-          commit: 1e480d11cb98b032a2dece9b9a8730512effc7f6
-          tag: v3.2.2
+          commit: 5f27ba266d3ea1565e912570c30b5eafc89959f1
+          tag: v3.2.3
     ########################
     - name: openjph
       buildsystem: cmake-ninja
@@ -90,8 +90,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/aous72/OpenJPH
-          commit: c68064d0e4cad8e96bab9a068f6cc4e7799744fc
-          tag: 0.31.0
+          commit: 345a8bcd1c7a3908e3870797057277660a412073
+          tag: 0.33.0
     ########################
     - name: openexr
       buildsystem: cmake-ninja
@@ -100,8 +100,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/AcademySoftwareFoundation/openexr
-          commit: c1194b2cb23a1bdf76fe5e756b22e8436b9a98c9
-          tag: v3.4.13
+          commit: 486e238dd28ba6fed22528005b05f9f15bef0cc0
+          tag: v3.5.5
 
     ########################
     # POPPLER DOCUMENTS
@@ -126,8 +126,8 @@ modules:
         - ./b2 install variant=release link=shared runtime-link=shared --prefix="$FLATPAK_DEST" -j $FLATPAK_BUILDER_N_JOBS
       sources:
         - type: archive
-          url: https://archives.boost.io/release/1.91.0/source/boost_1_91_0.tar.gz
-          sha256: 5734305f40a76c30f951c9abd409a45a2a19fb546efe4162119250bbe4d3a463
+          url: https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.gz
+          sha256: c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
     ########################
     - name: poppler
       buildsystem: cmake-ninja
@@ -146,8 +146,8 @@ modules:
       sources:
         - type: git
           url: https://gitlab.freedesktop.org/poppler/poppler
-          commit: b7989c187daee307b782ac4592cddb1ae0677b76
-          tag: poppler-26.07.0
+          commit: 82301134e41c86b4d65f652020c0059081211f38
+          tag: poppler-26.11.0
 
     ########################
     # ffmpegthumbnailer
@@ -160,8 +160,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/dirkvdb/ffmpegthumbnailer
-          commit: cfaf0c5018aec14e5ecbb687d40b090c2a6a14bd
-          tag: v2.3.0
+          commit: f54fc078d4b90fd5a2299e8bfd9a18423002be94
+          tag: v2.4.2
 
     ########################
     # MPV SUPPORT
@@ -175,8 +175,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/KhronosGroup/glslang
-          commit: 168d452a4f460d24b588fed08477a81c44ee27a1
-          tag: 16.4.0
+          commit: e1b562a8bed273a02f30b59b66a5d499793cede5
+          tag: 16.6.0
     ########################
     - name: libplacebo
       buildsystem: meson
@@ -190,8 +190,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/haasn/libplacebo
-          commit: cee9b076f2c63104ccfd497fa79c39a867293ec4
-          tag: v7.360.1
+          commit: 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+          tag: v7.387.0
     ########################
     - name: libass
       buildsystem: autotools
@@ -214,8 +214,39 @@ modules:
       sources:
         - type: git
           url: https://github.com/mpv-player/mpv
-          commit: 41f6a645068483470267271e1d09966ca3b9f413
-          tag: v0.41.0
+          commit: b0841e8c4d156b8403dc1876c4cbd9011eb583f3
+          tag: v0.42.0
+
+
+    ########################
+    # OPENSLIDE SUPPORT
+    ########################
+    - name: uthash
+      buildsystem: simple
+      sources:
+        - type: git
+          url: https://github.com/troydhanson/uthash.git
+          commit: a49bed0b4abb7dff16c73906dcdc8a9718d582d2
+          tag: v2.4.0
+      build-commands:
+        - install -Dm644 src/* /app/include/
+    - name: libdicom
+      buildsystem: meson
+      config-opts:
+        - -Dtests=false
+      sources:
+        - type: git
+          url: https://github.com/ImagingDataCommons/libdicom
+          commit: 8c84fdbef433395619f3b099e939d36877a9d48f
+          tag: v1.3.0
+    - name: openslide
+      buildsystem: meson
+      sources:
+        - type: git
+          url: https://github.com/openslide/openslide
+          commit: fe79a9713bef2bfd64bbfefd15704060764b1274
+          tag: v4.0.1
+
 
     ########################
     # MAGICK HAPPENS HERE
@@ -228,8 +259,8 @@ modules:
         - --disable-static
       sources:
         - type: archive
-          url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10071/ghostscript-10.07.1.tar.gz
-          sha256: 2fc74362f9be6fae1b0a65d38fdcfd4f0b518cc3b07c5581fb661eb4d2e15251
+          url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz
+          sha256: caf199e3f233f1290b27d0972d636f66c303355f2353309b7bfddf1edda06b3d
     ########################
     - name: imagemagick
       builddir: true
@@ -259,8 +290,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/ImageMagick/ImageMagick
-          commit: 360eda553586e389c9c725fc49df94f209a8a3c7
-          tag: 7.1.2-29
+          commit: dcec873ede2912a1b045a50fd54cd138ee5f3fa4
+          tag: 7.1.2-36
 
     ########################
     # ZXING-CPP
@@ -273,7 +304,7 @@ modules:
       sources:
         - type: git
           url: https://github.com/nothings/stb
-          commit: 31c1ad37456438565541f4919958214b6e762fb4
+          commit: 6b5799bae8a1fe3792691ef4b72ae26434c3e799
     - name: zxing-cpp
       buildsystem: cmake-ninja
       config-opts:
@@ -285,10 +316,8 @@ modules:
       sources:
         - type: git
           url: https://github.com/zxing-cpp/zxing-cpp
-          commit: 8dd1cf5c4fd6fb6211bb96713db926ac6f2cf825
-          tag: v3.0.2
-        - type: patch
-          path: patches/zxing-cmake.patch
+          commit: f66b8ab4909e2ce33a1dc68add372e8d2ef99007
+          tag: v3.2.0
 
 
     ########################
@@ -314,8 +343,8 @@ modules:
       sources:
         - type: git
           url: https://gitlab.com/lspies/photoqt-extensions.git
-          commit: 1e39f93499362628b63d43eff26d803af220d4a1
-          tag: v5.4.1
+          commit: 176b345a141b16968007fcc3e817d64eb8f0e574
+          tag: v5.5
 
     ########################
     ########################
@@ -345,5 +374,5 @@ modules:
       sources:
         - type: git
           url: https://gitlab.com/lspies/photoqt.git
-          commit: 816dc6e457c468b9ddd13c86856a3a09de4a35cb
-          tag: v5.4.1
+          commit: 377f4cbfe05c37ff623ec52cabeab59bb3e8d9ab
+          tag: v5.5
